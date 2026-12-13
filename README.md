@@ -1,37 +1,47 @@
-# AI Hub – Starter
+# AI Hub – persönlicher KI-Arbeitsplatz
 
-Eine responsive React-Web-App als Startpunkt für deinen persönlichen KI-Arbeitsplatz.
+Eine responsive React-/TypeScript-App mit Projekten, Ordnern, Chats, Erinnerungen, Dateiablage und Dark-/Light-Mode.
 
-## Start unter Windows 11
+## Starten
 
-1. Installiere Node.js (LTS) und Visual Studio Code.
-2. Entpacke diesen Ordner.
-3. Öffne den Ordner `ai-hub-starter` in Visual Studio Code.
-4. Öffne **Terminal → Neues Terminal**.
-5. Führe nacheinander aus:
+Voraussetzung: Node.js (LTS).
 
 ```bash
 npm install
 npm run dev
 ```
 
-6. Öffne die lokale Adresse, die Vite im Terminal anzeigt (normalerweise http://localhost:5173).
+Vite zeigt anschließend die lokale Adresse an.
 
-## Bereits enthalten
+## Build
 
-- Responsive Oberfläche für Laptop und Smartphone
+```bash
+npm run build
+npm run preview
+```
+
+## Enthaltene Funktionen
+
+- Einzelchat-, KI-Team- und Smart-Mode-Oberfläche
+- Projekte mit eigener Zuordnung
+- Ordner und verschachtelte Unterordner
+- Erinnerungen manuell speichern und einfache automatische Erkennung wichtiger Aussagen
+- Chats durchsuchen, Projekten zuordnen und anheften
+- Dateien und Bilder an Chats anhängen
+- Dateiübersicht
 - Dark-/Light-Mode
-- Einzelchat, KI-Team- und Smart-Mode-Oberflächen
-- Modellauswahl für OpenAI, Claude, Gemini, DeepSeek, Grok und Mistral
-- Bild- und Dateianhänge mit Vorschau
-- Spracheingabe über die Browser-Spracherkennung (z. B. Chrome)
-- Chatverläufe lokal im Browser
-- Bereich „Modelle verbinden“ als UI-Vorschau
+- JSON-Backup exportieren und importieren
+- Lokale Speicherung im Browser
+- Relative Vite-Basis für statisches Hosting
 
-## Wichtig: API-Verbindungen
+## Wichtige Grenzen dieser Version
 
-Die aktuelle Version ist bewusst eine **UI-/Funktionsvorschau**. Die Chat-Antworten sind Demo-Antworten und rufen noch keine echten KI-APIs auf.
+Diese Version ist eine funktionsfähige lokale Arbeitsoberfläche. Chat-Antworten sind noch Platzhalter; sie rufen keine echten KI-Modelle auf. Die automatische Erinnerungserkennung nutzt derzeit einfache Textregeln. Für echte KI-gestützte Erkennung und Antworten ist ein Backend erforderlich.
 
-Als nächster Entwicklungsschritt kommt ein Backend (Node.js), das die API-Schlüssel sicher serverseitig verwaltet und echte Anbieteraufrufe durchführt. API-Schlüssel niemals in `src/`, im Browser oder in GitHub speichern.
+API-Schlüssel dürfen niemals in React-Code, `localStorage`, GitHub oder andere Browser-Dateien geschrieben werden. Für echte OpenAI-, Anthropic-, Google- oder andere API-Aufrufe muss ein Server die Schlüssel aus sicheren Umgebungsvariablen lesen und Anfragen weiterleiten.
 
-Bilddateien werden aktuell nur als Vorschau in der Browser-Sitzung verarbeitet. Für echte Bildanalyse müssen sie später sicher an ein Modell weitergegeben werden, das Bild-Eingaben unterstützt.
+Die Daten werden im jeweiligen Browser gespeichert. Sie synchronisieren sich nicht automatisch zwischen Geräten. Für geräteübergreifende Synchronisierung ist eine Datenbank mit Authentifizierung nötig.
+
+## GitHub Pages
+
+In den Repository-Einstellungen unter **Settings → Pages** kann GitHub Actions als Quelle gewählt werden. Eine passende Workflow-Datei kann später ergänzt werden; für produktive API-Funktionen wird zusätzlich ein Backend benötigt.
