@@ -1,47 +1,23 @@
-# AI Hub – persönlicher KI-Arbeitsplatz
+# AI Hub v2
 
-Eine responsive React-/TypeScript-App mit Projekten, Ordnern, Chats, Erinnerungen, Dateiablage und Dark-/Light-Mode.
+React + Vite + TypeScript. GitHub Pages base path: `/Ai/`.
 
-## Starten
-
-Voraussetzung: Node.js (LTS).
-
-```bash
-npm install
-npm run dev
-```
-
-Vite zeigt anschließend die lokale Adresse an.
-
-## Build
-
-```bash
-npm run build
-npm run preview
-```
-
-## Enthaltene Funktionen
-
-- Einzelchat-, KI-Team- und Smart-Mode-Oberfläche
-- Projekte mit eigener Zuordnung
-- Ordner und verschachtelte Unterordner
-- Erinnerungen manuell speichern und einfache automatische Erkennung wichtiger Aussagen
-- Chats durchsuchen, Projekten zuordnen und anheften
-- Dateien und Bilder an Chats anhängen
-- Dateiübersicht
-- Dark-/Light-Mode
-- JSON-Backup exportieren und importieren
-- Lokale Speicherung im Browser
-- Relative Vite-Basis für statisches Hosting
-
-## Wichtige Grenzen dieser Version
-
-Diese Version ist eine funktionsfähige lokale Arbeitsoberfläche. Chat-Antworten sind noch Platzhalter; sie rufen keine echten KI-Modelle auf. Die automatische Erinnerungserkennung nutzt derzeit einfache Textregeln. Für echte KI-gestützte Erkennung und Antworten ist ein Backend erforderlich.
-
-API-Schlüssel dürfen niemals in React-Code, `localStorage`, GitHub oder andere Browser-Dateien geschrieben werden. Für echte OpenAI-, Anthropic-, Google- oder andere API-Aufrufe muss ein Server die Schlüssel aus sicheren Umgebungsvariablen lesen und Anfragen weiterleiten.
-
-Die Daten werden im jeweiligen Browser gespeichert. Sie synchronisieren sich nicht automatisch zwischen Geräten. Für geräteübergreifende Synchronisierung ist eine Datenbank mit Authentifizierung nötig.
+## Lokal starten
+1. ZIP entpacken.
+2. Node.js LTS installieren.
+3. Im Projektordner Terminal öffnen und `npm install` ausführen.
+4. `npm run dev` ausführen und die angezeigte Adresse öffnen.
 
 ## GitHub Pages
+Die Action unter `.github/workflows/deploy.yml` baut bei Push auf `main`. In GitHub unter Settings → Pages als Quelle **GitHub Actions** wählen.
 
-In den Repository-Einstellungen unter **Settings → Pages** kann GitHub Actions als Quelle gewählt werden. Eine passende Workflow-Datei kann später ergänzt werden; für produktive API-Funktionen wird zusätzlich ein Backend benötigt.
+## Enthalten
+- Einzelchat-, KI-Team- und Smart-Mode-Oberfläche (Antworten sind Demo)
+- Modell-Auswahl: ChatGPT, Claude, Gemini, DeepSeek, Grok, Mistral
+- Chatverlauf im Browser
+- Erinnerungsordner, manuelle Erinnerungen und einfaches automatisches Merken bei „Merk dir …“
+- Projekte, Dateiliste, Dark-/Light-Mode
+- Einstellungsbereich zum Vorbereiten der API-Anbieter
+
+## Noch nicht aktiv
+Keine echten KI-API-Aufrufe, keine Cloud-Synchronisierung und kein Datei-Upload in eine Cloud. API-Schlüssel im Browser sind nicht sicher. Dafür braucht es einen Backend-Server mit Login und sicherer Speicherung.
